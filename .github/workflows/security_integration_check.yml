@@ -1,0 +1,23 @@
+name: SecOpsCheck
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - "curefit-master-v0.50.33"
+  pull_request_review:
+    types: [submitted]
+    branches:
+      - "curefit-master-v0.50.33"
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: read
+  id-token: write
+
+jobs:
+  call-template:
+    uses: curefit/actions-template/.github/workflows/security-workflow-template.yml@master
+    with:
+      branch: "${{ github.event.pull_request.head.ref || github.ref_name }}"
